@@ -1,0 +1,51 @@
+# Virtual Environment
+
+venv/
+
+# Python Cache
+
+**pycache**/
+*.py[cod]
+*$py.class
+
+# Environment Variables
+
+.env
+
+# Database Files
+
+*.db
+*.sqlite3
+
+# IDE Files
+
+.vscode/
+.idea/
+
+# macOS
+
+.DS_Store
+
+# Logs
+
+*.log
+
+# Pytest Cache
+
+.pytest_cache/
+
+# Coverage Reports
+
+.coverage
+htmlcov/
+
+# Build Files
+
+build/
+dist/
+*.egg-info/
+
+# Temporary Files
+
+*.tmp
+*.swp

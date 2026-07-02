@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Edit Job Application</h2>
+
+<form method="post" action="/jobs/edit/{{ job.id }}">
+
+    <label>Company Name</label><br>
+    <input
+        type="text"
+        name="company_name"
+        value="{{ job.company_name }}"
+        required
+    >
+    <br><br>
+
+    <label>Role</label><br>
+    <input
+        type="text"
+        name="role"
+        value="{{ job.role }}"
+        required
+    >
+    <br><br>
+
+    <label>Location</label><br>
+    <input
+        type="text"
+        name="location"
+        value="{{ job.location }}"
+    >
+    <br><br>
+
+    <label>Job URL</label><br>
+    <input
+        type="url"
+        name="job_url"
+        value="{{ job.job_url }}"
+    >
+    <br><br>
+
+    <label>Applied Date</label><br>
+    <input
+        type="date"
+        name="applied_date"
+        value="{{ job.applied_date }}"
+    >
+    <br><br>
+
+    <label>Status</label><br>
+
+    <select name="status">
+
+        <option
+            {% if job.status == "Saved" %}
+            selected
+            {% endif %}
+        >
+            Saved
+        </option>
+
+        <option
+            {% if job.status == "Applied" %}
+            selected
+            {% endif %}
+        >
+            Applied
+        </option>
+
+        <option
+            {% if job.status == "Assessment" %}
+            selected
+            {% endif %}
+        >
+            Assessment
+        </option>
+
+        <option
+            {% if job.status == "Interview" %}
+            selected
+            {% endif %}
+        >
+            Interview
+        </option>
+
+        <option
+            {% if job.status == "Offer" %}
+            selected
+            {% endif %}
+        >
+            Offer
+        </option>
+
+        <option
+            {% if job.status == "Rejected" %}
+            selected
+            {% endif %}
+        >
+            Rejected
+        </option>
+
+    </select>
+
+    <br><br>
+
+    <label>Notes</label><br>
+
+    <textarea
+        name="notes"
+        rows="5"
+        cols="50"
+    >{{ job.notes }}</textarea>
+
+    <br><br>
+
+    <button type="submit">
+        Update Application
+    </button>
+
+</form>
+
+{% endblock %}

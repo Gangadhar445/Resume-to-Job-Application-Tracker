@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Login</h2>
+
+{% if message %}
+
+<div class="alert {{ message_type }}">
+    {{ message }}
+</div>
+
+{% endif %}
+
+<form method="post" action="/login-form">
+
+    <label>Email</label><br>
+    <input
+        type="email"
+        name="email"
+        required
+    >
+    <br><br>
+
+    <label>Password</label><br>
+    <input
+        type="password"
+        name="password"
+        required
+    >
+    <br><br>
+
+    <button type="submit">
+        Login
+    </button>
+
+</form>
+
+<br>
+
+<a href="/register-page">
+    Create Account
+</a>
+
+{% endblock %}

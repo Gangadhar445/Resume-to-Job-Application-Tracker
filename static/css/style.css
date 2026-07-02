@@ -1,0 +1,204 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+}
+
+.navbar {
+    background: #1f2937;
+    color: white;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 15px 40px;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.nav-links a:hover {
+    text-decoration: underline;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+
+    margin: 30px auto;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+
+    border: none;
+    padding: 10px 20px;
+
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th {
+    background: #111827;
+    color: white;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.5px;
+}
+
+th,
+td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+tr:nth-child(even) {
+    background: #f9fafb;
+}
+
+.stats-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(180px, 1fr));
+
+    gap: 20px;
+
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+
+    padding: 20px;
+
+    border-radius: 10px;
+
+    text-align: center;
+
+    box-shadow:
+        0 2px 5px rgba(0,0,0,0.1);
+}
+
+.stat-card h3 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+
+.badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+
+    color: white;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    display: inline-block;
+}
+
+.saved {
+    background: #6b7280;
+}
+
+.applied {
+    background: #2563eb;
+}
+
+.assessment {
+    background: #f59e0b;
+}
+
+.interview {
+    background: #7c3aed;
+}
+
+.offer {
+    background: #16a34a;
+}
+
+.rejected {
+    background: #dc2626;
+}
+
+.action-btn {
+    text-decoration: none;
+
+    padding: 6px 10px;
+
+    border-radius: 6px;
+
+    color: white;
+
+    margin-right: 5px;
+}
+
+.edit-btn {
+    background: #2563eb;
+}
+
+.delete-btn {
+    background: #dc2626;
+}
+.alert {
+    padding: 15px;
+
+    border-radius: 8px;
+
+    margin-bottom: 20px;
+
+    color: white;
+
+    font-weight: bold;
+}
+
+.success {
+    background: #16a34a;
+}
+
+.error {
+    background: #dc2626;
+}
+
+.warning {
+    background: #f59e0b;
+}

@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Dashboard</h2>
+{% if message %}
+
+<div class="alert {{ message_type }}">
+    {{ message }}
+</div>
+
+{% endif %}
+
+<p>
+    Welcome back,
+    <strong>{{ username }}</strong>
+</p>
+
+<br>
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <h3>{{ total_count }}</h3>
+        <p>Total Applications</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>{{ saved_count }}</h3>
+        <p>Saved</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>{{ applied_count }}</h3>
+        <p>Applied</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>{{ assessment_count }}</h3>
+        <p>Assessment</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>{{ interview_count }}</h3>
+        <p>Interview</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>{{ offer_count }}</h3>
+        <p>Offer</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>{{ rejected_count }}</h3>
+        <p>Rejected</p>
+    </div>
+
+</div>
+
+<br>
+
+
+<h3>Your Applications</h3>
+
+{% if not applications %}
+
+<p>
+    No applications added yet.
+</p>
+
+{% else %}
+
+<table border="1" cellpadding="10">
+
+    <tr>
+        <th>Company</th>
+        <th>Role</th>
+        <th>Status</th>
+        <th>Applied Date</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for app in applications %}
+
+    <tr>
+
+        <td>{{ app.company_name }}</td>
+        <td>{{ app.role }}</td>
+        <td>
+
+            {% if app.status == "Saved" %}
+                <span class="badge saved">
+                    {{ app.status }}
+                </span>
+
+            {% elif app.status == "Applied" %}
+                <span class="badge applied">
+                    {{ app.status }}
+                </span>
+
+            {% elif app.status == "Assessment" %}
+                <span class="badge assessment">
+                    {{ app.status }}
+                </span>
+
+            {% elif app.status == "Interview" %}
+                <span class="badge interview">
+                    {{ app.status }}
+                </span>
+
+            {% elif app.status == "Offer" %}
+                <span class="badge offer">
+                    {{ app.status }}
+                </span>
+
+            {% elif app.status == "Rejected" %}
+                <span class="badge rejected">
+                    {{ app.status }}
+                </span>
+
+            {% endif %}
+
+        </td>
+        <td>{{ app.applied_date }}</td>
+        <td>
+
+            <a
+                class="action-btn edit-btn"
+                href="/jobs/edit/{{ app.id }}"
+            >
+                Edit
+            </a>
+
+            <a
+                class="action-btn delete-btn"
+                href="/jobs/delete/{{ app.id }}"
+                onclick="return confirm('Delete this application?');"
+            >
+                Delete
+            </a>
+
+        </td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+{% endif %}
+
+{% endblock %}
